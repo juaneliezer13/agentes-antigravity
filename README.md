@@ -17,14 +17,14 @@ Este repositorio no contiene rutas fijas de usuario ni secretos. Para replicar e
 
 ### Linux / macOS
 ```bash
-git clone <URL-DE-TU-REPO-EN-GITHUB>
+git clone git@github.com:juaneliezer13/agentes-antigravity.git
 cd agentes-antigravity
 ./install.sh
 ```
 
 ### Windows (PowerShell)
 ```powershell
-git clone <URL-DE-TU-REPO-EN-GITHUB>
+git clone git@github.com:juaneliezer13/agentes-antigravity.git
 cd agentes-antigravity
 .\install.ps1
 ```
