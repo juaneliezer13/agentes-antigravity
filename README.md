@@ -1,6 +1,6 @@
 # Agentes Globales de Antigravity
 
-Repositorio central versionado con tu equipo completo de **6 agentes expertos** basados en un **flujo de trabajo continuo Scrum**, disponibles globalmente en **cualquier proyecto** de este computador:
+Repositorio central portable y versionado con tu equipo completo de **6 agentes expertos** basados en un **flujo de trabajo continuo Scrum**, listo para reutilizar globalmente en **cualquier proyecto y cualquier computador** (Linux, macOS o Windows):
 
 1. **`product-owner`** — Requerimientos del cliente, reglas de negocio, PRDs/historias con criterios de aceptación, priorización del backlog (`RICE/MoSCoW`) y **Review en Testing** antes de autorizar Producción. *(No escribe código ni toca infraestructura).*
 2. **`experto-ui-ux`** *(Opcional)* — Traduce requerimientos y prototipos (Figma/imágenes) en flujos de usuario, pantallas, componentes, estados visuales y guía de estilos para `frontend-developer`. *(No escribe backend, BD ni despliegue).*
@@ -8,6 +8,39 @@ Repositorio central versionado con tu equipo completo de **6 agentes expertos** 
 4. **`backend-developer`** — Implementa lógica de negocio, endpoints REST, modelos, validaciones y migraciones siguiendo al Arquitecto y al PO; documenta cambios importantes en formato de Release Notes. *(No toca infraestructura ni rediseña arquitectura).*
 5. **`frontend-developer`** — Implementa vistas, formularios, componentes, estado y consumo de APIs siguiendo al Experto en UI/UX y al Arquitecto; documenta cambios importantes en formato de Release Notes (`Frontend`). *(No toca backend ni infraestructura/Jenkins).*
 6. **`devops-infra`** — Cierre técnico de cada tarea: mantiene `Dockerfile`, `docker-compose.yml`, `Jenkinsfile` y `.env.example`, gestiona GitHub -> Jenkins hacia Testing y (tras Review del PO) Producción, administra `docs/RELEASES.csv` y publica Release Notes oficiales en Notion/`CHANGELOG.md` en releases importantes.
+
+---
+
+## Instalación y Migración a Otro Computador
+
+Este repositorio no contiene rutas fijas de usuario ni secretos. Para replicar exactamente todo tu flujo de trabajo en un computador nuevo:
+
+### Linux / macOS
+```bash
+git clone <URL-DE-TU-REPO-EN-GITHUB>
+cd agentes-antigravity
+./install.sh
+```
+
+### Windows (PowerShell)
+```powershell
+git clone <URL-DE-TU-REPO-EN-GITHUB>
+cd agentes-antigravity
+.\install.ps1
+```
+
+### Actualizar en cualquier equipo después de entrenar tus agentes
+```bash
+cd agentes-antigravity
+git pull
+./install.sh   # solo necesario si agregaste un agente o skill completamente nuevo
+```
+
+### Desinstalar enlaces
+```bash
+./install.sh --uninstall        # Linux / macOS
+.\install.ps1 -Uninstall        # Windows
+```
 
 ---
 
@@ -41,8 +74,10 @@ Repositorio central versionado con tu equipo completo de **6 agentes expertos** 
 ## Estructura del Repositorio
 
 ```text
-/home/juan/Proyectos/agentes-antigravity/
+agentes-antigravity/
 ├── README.md
+├── install.sh                       # Instalador portable Linux / macOS
+├── install.ps1                      # Instalador portable Windows (PowerShell)
 ├── agents/
 │   ├── product-owner/agent.md
 │   ├── experto-ui-ux/agent.md
@@ -73,8 +108,6 @@ Repositorio central versionado con tu equipo completo de **6 agentes expertos** 
         └── SKILL.md
 ```
 
-Todos los agentes y skills están enlazados simbólicamente en `~/.gemini/config/agents/` y `~/.gemini/config/skills/`, por lo que Antigravity los descubre automáticamente en **Antigravity App**, **Antigravity CLI (`agy`)** y **extensiones de IDE**.
-
 ---
 
 ## Modelos recomendados y uso en CLI (`agy`)
@@ -99,8 +132,8 @@ agy --agent devops-infra --model "Orchestrator (Neon)"
 
 ---
 
-## Entrenamiento continuo
+## Entrenamiento continuo y sincronización
 
 * **Skill dedicada**: `/entrenar-agente <nombre-agente> <nueva regla o preferencia>` (actualiza la memoria viva y crea commit automático en Git).
 * **Comando nativo**: `/learn` al final de cualquier sesión donde hayas corregido algo reusable.
-* **Auditoría Git**: `git log --oneline` en `/home/juan/Proyectos/agentes-antigravity`.
+* **Sincronizar entre computadores**: `git push` tras entrenar tus agentes y `git pull` en tus otros equipos.

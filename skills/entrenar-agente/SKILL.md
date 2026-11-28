@@ -10,34 +10,34 @@ description: >-
 
 # Skill: Entrenamiento Continuo de Agentes (`/entrenar-agente`)
 
-Esta skill permite entrenar de manera estructurada, acumulativa y versionada en Git a tus 6 agentes globales ubicados en `/home/juan/Proyectos/agentes-antigravity` (enlazados en `~/.gemini/config/`).
+Esta skill permite entrenar de manera estructurada, acumulativa y versionada en Git a tus 6 agentes globales instalados en `~/.gemini/config/` (enlazados a tu repositorio portable `agentes-antigravity`).
 
-## Agentes gestionados
+## Agentes gestionados (rutas portables)
 
 1. **`product-owner`**
-   * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/product-owner/agent.md`
-   * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/product-owner-kb/references/lessons-learned.md`
-   * Plantillas: `/home/juan/Proyectos/agentes-antigravity/skills/product-owner-kb/references/templates.md`
+   * Definición principal: `~/.gemini/config/agents/product-owner/agent.md`
+   * Memoria viva (lecciones): `~/.gemini/config/skills/product-owner-kb/references/lessons-learned.md`
+   * Plantillas: `~/.gemini/config/skills/product-owner-kb/references/templates.md`
 2. **`experto-ui-ux`**
-   * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/experto-ui-ux/agent.md`
-   * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/experto-ui-ux-kb/references/lessons-learned.md`
-   * Plantillas: `/home/juan/Proyectos/agentes-antigravity/skills/experto-ui-ux-kb/references/templates.md`
+   * Definición principal: `~/.gemini/config/agents/experto-ui-ux/agent.md`
+   * Memoria viva (lecciones): `~/.gemini/config/skills/experto-ui-ux-kb/references/lessons-learned.md`
+   * Plantillas: `~/.gemini/config/skills/experto-ui-ux-kb/references/templates.md`
 3. **`arquitecto-software`**
-   * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/arquitecto-software/agent.md`
-   * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/arquitecto-software-kb/references/lessons-learned.md`
-   * Plantillas: `/home/juan/Proyectos/agentes-antigravity/skills/arquitecto-software-kb/references/templates.md`
+   * Definición principal: `~/.gemini/config/agents/arquitecto-software/agent.md`
+   * Memoria viva (lecciones): `~/.gemini/config/skills/arquitecto-software-kb/references/lessons-learned.md`
+   * Plantillas: `~/.gemini/config/skills/arquitecto-software-kb/references/templates.md`
 4. **`backend-developer`**
-   * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/backend-developer/agent.md`
-   * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/backend-developer-kb/references/lessons-learned.md`
-   * Checklists: `/home/juan/Proyectos/agentes-antigravity/skills/backend-developer-kb/references/checklists.md`
+   * Definición principal: `~/.gemini/config/agents/backend-developer/agent.md`
+   * Memoria viva (lecciones): `~/.gemini/config/skills/backend-developer-kb/references/lessons-learned.md`
+   * Checklists: `~/.gemini/config/skills/backend-developer-kb/references/checklists.md`
 5. **`frontend-developer`**
-   * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/frontend-developer/agent.md`
-   * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/frontend-developer-kb/references/lessons-learned.md`
-   * Checklists: `/home/juan/Proyectos/agentes-antigravity/skills/frontend-developer-kb/references/checklists.md`
+   * Definición principal: `~/.gemini/config/agents/frontend-developer/agent.md`
+   * Memoria viva (lecciones): `~/.gemini/config/skills/frontend-developer-kb/references/lessons-learned.md`
+   * Checklists: `~/.gemini/config/skills/frontend-developer-kb/references/checklists.md`
 6. **`devops-infra`**
-   * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/devops-infra/agent.md`
-   * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/devops-infra-kb/references/lessons-learned.md`
-   * Checklists: `/home/juan/Proyectos/agentes-antigravity/skills/devops-infra-kb/references/checklists.md`
+   * Definición principal: `~/.gemini/config/agents/devops-infra/agent.md`
+   * Memoria viva (lecciones): `~/.gemini/config/skills/devops-infra-kb/references/lessons-learned.md`
+   * Checklists: `~/.gemini/config/skills/devops-infra-kb/references/checklists.md`
 
 ## Procedimiento de Entrenamiento
 
@@ -61,11 +61,15 @@ Sigue estos pasos cada vez que el usuario quiera entrenar un agente (ya sea con 
    * Redacta cada lección de forma **concreta, verificable y accionable** (fecha, contexto, regla clara y motivo).
 3. **Presentar resumen y aplicar el cambio**:
    * Si el usuario dio una instrucción explícita y clara, aplica la actualización limpia en el archivo correspondiente; si estás extrayendo aprendizajes ambiguos de una conversación larga, muestra primero la propuesta concreta y pide confirmación antes de guardar.
-4. **Versionar en Git**:
-   * Ejecuta `git status` y `git diff` dentro de `/home/juan/Proyectos/agentes-antigravity`.
+4. **Versionar en Git (resolviendo la ruta del repo dinámicamente)**:
+   * Resuelve la raíz real del repositorio (funciona en cualquier computador y carpeta de clonación):
+     ```bash
+     REPO_DIR="$(git -C "$(dirname "$(readlink -f ~/.gemini/config/skills/entrenar-agente)")" rev-parse --show-toplevel)"
+     ```
+   * Ejecuta `git -C "$REPO_DIR" status` y `git -C "$REPO_DIR" diff`.
    * Haz commit descriptivo siguiendo el formato:
      `train(<nombre-agente>): <resumen corto del aprendizaje>`
-   * Muestra al usuario qué archivo se actualizó y el hash del commit creado para que pueda auditar o revertir cambios en cualquier momento.
+   * Muestra al usuario qué archivo se actualizó, el hash del commit creado y, si existe un remoto `origin` configurado, recuérdale (o haz `git push` solo si el usuario lo pidió) para sincronizarlo con GitHub.
 
 ## Ejemplos de uso
 
