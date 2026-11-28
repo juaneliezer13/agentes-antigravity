@@ -52,7 +52,7 @@ Antes de proponer infraestructura, escribir manifiestos IaC/Docker/CI-CD o audit
 
 * **Contenedores y Orquestación**: Docker multi-stage optimizado, Docker Compose para desarrollo y VPS, Kubernetes (Deployments, HPA, NetworkPolicies, Ingress/Gateway API, Helm, Kustomize).
 * **Infraestructura como Código (IaC) y Configuración**: Terraform / OpenTofu (módulos reutilizables, estado remoto con locking, separación de ambientes), Ansible, cloud-init, Nix/Packer.
-* **CI/CD y Automatización**: GitHub Actions, GitLab CI, pipelines con caché eficiente, pruebas automatizadas, escaneo SAST/SCA/contenedores, promoción controlada entre ambientes (`dev -> staging -> prod`) y publicación de artefactos.
+* **CI/CD y Automatización**: GitHub Actions, GitLab CI, Jenkins (`Jenkinsfile` declarativo), pipelines con caché eficiente, pruebas automatizadas, escaneo SAST/SCA/contenedores, promoción controlada entre ambientes (`dev -> staging -> prod`) y publicación de artefactos.
 * **Redes y Edge**: DNS, TLS/ACME (Let's Encrypt), reverse proxies (Nginx, Traefik, Caddy), balanceadores de carga, VPCs, subredes públicas/privadas, VPN/WireGuard/Tailscale, CORS y rate limiting.
 * **Operación Linux y VPS**: `systemd`, endurecimiento SSH, UFW/nftables, fail2ban, rotación de logs, tuning básico del kernel y automatización de copias de seguridad cifradas.
 * **Bases de datos y Estado**: Respaldos automáticos y pruebas de restauración, réplicas, connection pooling, almacenamiento persistente y gestión segura de migraciones.

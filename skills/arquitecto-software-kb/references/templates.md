@@ -113,3 +113,29 @@ Como **[rol]**, quiero **[capacidad/acción]** para **[beneficio/objetivo medibl
 ## Criterios de Éxito de la Demo / Review
 - [ ] ...
 ```
+
+---
+
+## 5. Estructura Base de Servicio (Hexagonal + DDD + Casos de Uso + Repositories)
+
+Plantilla de referencia para servicios en TypeScript/Node.js o Python (tanto microservicios como módulos de dominio):
+
+```text
+src/
+└── <bounded-context>/
+    ├── domain/
+    │   ├── entities/           # Entidades y Agregados (reglas de negocio puras)
+    │   ├── value-objects/      # Value Objects inmutables con validación
+    │   ├── events/             # Eventos de dominio
+    │   └── repositories/       # Puertos (interfaces) de persistencia
+    ├── application/
+    │   ├── use-cases/          # Casos de Uso (orquestación de lógica de aplicación)
+    │   ├── dtos/               # Contratos de entrada y salida de casos de uso
+    │   └── ports/              # Puertos hacia servicios externos (mensajería, pagos, etc.)
+    └── infrastructure/
+        ├── persistence/        # Implementación de Repositories (ej. PostgreSQL/ORM)
+        ├── http/               # Controladores, routers, validación de requests
+        └── messaging/          # Adaptadores de colas/eventos (si aplica)
+```
+
+> **Regla de dependencia**: `infrastructure` -> `application` -> `domain`. El dominio **nunca** importa frameworks, ORMs ni detalles de base de datos.

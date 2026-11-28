@@ -6,7 +6,10 @@
 ---
 
 ## Preferencias de Infraestructura y Nube
-* **[Inicial]** Enfoque agnóstico por defecto: elegir la solución con mejor relación simplicidad/resiliencia/costo según la etapa del proyecto (Docker Compose + reverse proxy en VPS para cargas modestas; servicios administrados o Kubernetes cuando la escala/equipo lo justifique).
+* **[2026-11-28]** **Entornos principales de despliegue**:
+  * **VPS Linux self-hosted** con **Docker Compose + reverse proxy** (`Traefik`, `Nginx` o `Caddy`) para proyectos pequeños/medianos y despliegue ágil costo-eficiente.
+  * **Kubernetes** (`EKS`, `GKE` o `k3s`) para proyectos de mayor escala y ecosistemas de microservicios.
+* **[2026-11-28]** **Plataformas CI/CD preferidas**: **GitHub Actions**, **GitLab CI** y **Jenkins** (`Jenkinsfile` declarativo), siempre con etapas claras de lint, tests, escaneo de seguridad y despliegue controlado.
 * **[Inicial]** Todo cambio de infraestructura debe quedar versionado como código (IaC) con separación clara entre ambientes (`dev`, `staging`, `prod`).
 
 ## Preferencias de Seguridad y Contenedores
@@ -19,6 +22,11 @@
 ---
 
 ## Registro Cronológico de Entrenamiento
+
+### 2026-11-28 — Sesión de Entrenamiento #1: VPS/Docker Compose, Kubernetes y CI/CD
+- **Contexto**: Configuración base de infraestructura y pipelines para nuevos proyectos.
+- **Regla / Aprendizaje**: Enfocar las soluciones de despliegue principalmente en **VPS Linux self-hosted** (Docker Compose + Traefik/Nginx/Caddy) y **Kubernetes** (`EKS`, `GKE`, `k3s`) para mayor escala/microservicios; dominar y proponer pipelines listos para producción en **GitHub Actions**, **GitLab CI** y **Jenkins** (con lint, tests, escaneo de seguridad y deploy).
+- **Motivo**: Alinear las recomendaciones de infraestructura y automatización con los entornos reales de operación y herramientas CI/CD del usuario.
 
 <!--
 Formato sugerido para nuevas entradas:

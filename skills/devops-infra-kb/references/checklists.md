@@ -9,11 +9,12 @@
 - [ ] Manejo correcto de señales (`SIGTERM`) para apagado limpio (*graceful shutdown*).
 - [ ] Límites de memoria y CPU definidos en Compose / Kubernetes.
 
-## 2. Checklist de CI/CD
-- [ ] Acciones/imágenes de terceros fijadas por versión o SHA.
-- [ ] Permisos mínimos de token (`permissions: read-all` o explícitos por job).
+## 2. Checklist de CI/CD (GitHub Actions / GitLab CI / Jenkins)
+- [ ] Acciones, imágenes de runners y plugins fijados por versión o SHA.
+- [ ] Permisos mínimos de token (`permissions` explícitos en GitHub Actions, scopes mínimos en GitLab CI, `credentials()` con alcance acotado en Jenkins).
 - [ ] Caché de dependencias habilitada para reducir tiempos de build.
-- [ ] Etapas claras: lint -> tests -> análisis de seguridad (SAST/dependencias) -> build -> deploy.
+- [ ] Etapas claras: lint -> tests -> análisis de seguridad (SAST/dependencias/imágenes) -> build -> deploy.
+- [ ] En **Jenkins**: usar `Jenkinsfile` declarativo versionado en el repo, agentes efímeros en contenedor/Docker, `post { always / failure }` para limpieza y notificaciones, y secretos vía *Credentials Binding* (nunca en texto plano).
 - [ ] Secretos almacenados en el gestor del CI y nunca impresos en logs.
 - [ ] Promoción controlada a producción con aprobación o tags/releases protegidos.
 
