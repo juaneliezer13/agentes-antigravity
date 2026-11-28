@@ -32,3 +32,20 @@
 - [ ] **Observabilidad**: logs estructurados con retención, métricas básicas y alertas accionables.
 - [ ] **Plan de Rollback** probado y documentado en menos de 5 pasos.
 - [ ] **Revisión de Costos (FinOps)**: alertas de presupuesto/facturación configuradas.
+
+## 5. Checklist de Cierre de Tarea, Matriz de Releases y Release Notes
+- [ ] Revisadas dependencias nuevas, migraciones y variables de entorno agregadas por `backend-developer` / `frontend-developer`.
+- [ ] Actualizados y validados `Dockerfile`, `docker-compose.yml`, `Jenkinsfile` y `.env.example`.
+- [ ] Respetado el orden de despliegue indicado por `arquitecto-software` (ej. migraciones de BD antes del microservicio).
+- [ ] Despliegue exitoso en **Testing** vía GitHub -> Jenkins y registrado en `docs/RELEASES.csv` como `vX.Y.Z [TEST]`.
+- [ ] Confirmada la **aprobación explícita del `product-owner`** tras el Review en Testing antes de promover a Producción.
+- [ ] Despliegue exitoso en **Producción** y actualizado en `docs/RELEASES.csv` como `vX.Y.Z [PROD]`.
+- [ ] Si es un **release importante**: consolidada la sección `## [Unreleased]` de `CHANGELOG.md` en `## [vX.Y.Z] - YYYY-MM-DD` y publicadas las Release Notes oficiales en Notion (si MCP está disponible).
+
+### Formato estándar de `docs/RELEASES.csv`
+```csv
+Servicio/Repositorio,2026-11-28
+Base de Datos,v1.0.0 [PROD]
+api-core,v1.0.0 [PROD]
+Frontend,v1.0.0 [TEST]
+```

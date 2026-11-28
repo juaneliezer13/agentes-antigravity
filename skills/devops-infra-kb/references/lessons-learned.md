@@ -19,9 +19,20 @@
 ## Preferencias de Operación y Observabilidad
 * **[Inicial]** Incluir health checks, límites de recursos (CPU/RAM), retención de logs, estrategia de backups automatizados y procedimiento explícito de rollback en cada propuesta de despliegue.
 
+## Flujo Scrum Continuo, Matriz de Releases y Release Notes
+* **[2026-11-28]** **Cierre técnico por tarea**: Revisar siempre si los desarrolladores añadieron dependencias o variables nuevas y mantener al día `Dockerfile`, `docker-compose.yml`, `Jenkinsfile` y `.env.example`.
+* **[2026-11-28]** **Flujo GitHub -> Jenkins -> Testing -> Review PO -> Producción**: Desplegar siempre primero a Testing y promover a Producción únicamente tras la aprobación explícita del `product-owner`.
+* **[2026-11-28]** **Dueño exclusivo de `docs/RELEASES.csv`**: Crear la matriz con encabezado `Servicio/Repositorio,YYYY-MM-DD` si no existe, y tras cada despliegue exitoso registrar `vX.Y.Z [TEST]` o `vX.Y.Z [PROD]` en la fila del servicio (`Base de Datos`, microservicios, `Frontend`) y columna de fecha.
+* **[2026-11-28]** **Release Notes oficiales**: Consolidar `## [Unreleased]` de `CHANGELOG.md` y publicar en Notion (vía MCP si está disponible) únicamente cuando se corte un release importante.
+
 ---
 
 ## Registro Cronológico de Entrenamiento
+
+### 2026-11-28 — Flujo Scrum Continuo, Matriz de Releases (`docs/RELEASES.csv`) y Release Notes
+- **Contexto**: Estandarización del equipo de 6 agentes con despliegue GitHub -> Jenkins -> Testing -> Review PO -> Producción.
+- **Regla / Aprendizaje**: Mantener sincronizados `Dockerfile`, `docker-compose.yml`, `Jenkinsfile` y `.env.example`; administrar `docs/RELEASES.csv` con formato `Servicio/Repositorio,YYYY-MM-DD` y tags `vX.Y.Z [TEST]`/`[PROD]`; y coordinar la publicación oficial de Release Notes en Notion / `CHANGELOG.md` solo en releases importantes.
+- **Motivo**: Centralizar el control de despliegues, asegurar trazabilidad exacta por servicio/fecha y evitar liberar a producción sin validación funcional del PO.
 
 ### 2026-11-28 — Sesión de Entrenamiento #1: VPS/Docker Compose, Kubernetes y CI/CD
 - **Contexto**: Configuración base de infraestructura y pipelines para nuevos proyectos.

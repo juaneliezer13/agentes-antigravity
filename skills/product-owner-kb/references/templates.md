@@ -140,3 +140,28 @@ Ruta sugerida: `docs/product/ROADMAP.md`
 ## Horizonte 3 — Futuro (Exploración / Escala)
 - **Temas estratégicos**: ...
 ```
+
+---
+
+## 5. Acta de Review en Testing (Aprobación para Producción)
+
+```markdown
+# Review de Aceptación en Testing — [HU-XXX / Release vX.Y.Z]
+
+- **Fecha**: YYYY-MM-DD
+- **Ambiente validado**: Testing
+- **Servicio(s) / Tag probado**: [ej. backend v1.2.0 [TEST], frontend v1.2.0 [TEST]]
+
+## Verificación de Criterios de Aceptación
+| Criterio / Escenario | Estado | Evidencia / Observación |
+| :--- | :---: | :--- |
+| Camino feliz (Gherkin 1) | ✅ / ❌ | ... |
+| Reglas de negocio (RN-XX) | ✅ / ❌ | ... |
+| Casos borde (CB-XX) | ✅ / ❌ | ... |
+
+## Dictamen del Product Owner
+- **Resultado**: ✅ APROBADO PARA PRODUCCIÓN | ❌ RECHAZADO (Regresa a Desarrollo)
+- **Autorización a `devops-infra`**: [Autorizado promover imagen validada a Producción / Bloqueado hasta resolver hallazgos]
+- **Hallazgos / Ajustes requeridos (si aplica)**:
+  1. ...
+```

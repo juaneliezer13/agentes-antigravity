@@ -1,15 +1,16 @@
 ---
 name: entrenar-agente
 description: >-
-  Entrena y evoluciona de forma persistente y versionada en Git a los agentes globales
-  product-owner, arquitecto-software y devops-infra. Activar cuando el usuario pida entrenar,
-  corregir, enseñar una nueva regla/preferencia, agregar una plantilla/checklist o actualizar el
-  comportamiento permanente de alguno de estos agentes.
+  Entrena y evoluciona de forma persistente y versionada en Git a los 6 agentes globales
+  (product-owner, experto-ui-ux, arquitecto-software, backend-developer, frontend-developer
+  y devops-infra). Activar cuando el usuario pida entrenar, corregir, enseñar una nueva
+  regla/preferencia, agregar una plantilla/checklist o actualizar el comportamiento permanente
+  de alguno de estos agentes.
 ---
 
 # Skill: Entrenamiento Continuo de Agentes (`/entrenar-agente`)
 
-Esta skill permite entrenar de manera estructurada, acumulativa y versionada en Git a tus agentes globales ubicados en `/home/juan/Proyectos/agentes-antigravity` (enlazados en `~/.gemini/config/`).
+Esta skill permite entrenar de manera estructurada, acumulativa y versionada en Git a tus 6 agentes globales ubicados en `/home/juan/Proyectos/agentes-antigravity` (enlazados en `~/.gemini/config/`).
 
 ## Agentes gestionados
 
@@ -17,11 +18,23 @@ Esta skill permite entrenar de manera estructurada, acumulativa y versionada en 
    * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/product-owner/agent.md`
    * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/product-owner-kb/references/lessons-learned.md`
    * Plantillas: `/home/juan/Proyectos/agentes-antigravity/skills/product-owner-kb/references/templates.md`
-2. **`arquitecto-software`**
+2. **`experto-ui-ux`**
+   * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/experto-ui-ux/agent.md`
+   * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/experto-ui-ux-kb/references/lessons-learned.md`
+   * Plantillas: `/home/juan/Proyectos/agentes-antigravity/skills/experto-ui-ux-kb/references/templates.md`
+3. **`arquitecto-software`**
    * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/arquitecto-software/agent.md`
    * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/arquitecto-software-kb/references/lessons-learned.md`
    * Plantillas: `/home/juan/Proyectos/agentes-antigravity/skills/arquitecto-software-kb/references/templates.md`
-3. **`devops-infra`**
+4. **`backend-developer`**
+   * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/backend-developer/agent.md`
+   * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/backend-developer-kb/references/lessons-learned.md`
+   * Checklists: `/home/juan/Proyectos/agentes-antigravity/skills/backend-developer-kb/references/checklists.md`
+5. **`frontend-developer`**
+   * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/frontend-developer/agent.md`
+   * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/frontend-developer-kb/references/lessons-learned.md`
+   * Checklists: `/home/juan/Proyectos/agentes-antigravity/skills/frontend-developer-kb/references/checklists.md`
+6. **`devops-infra`**
    * Definición principal: `/home/juan/Proyectos/agentes-antigravity/agents/devops-infra/agent.md`
    * Memoria viva (lecciones): `/home/juan/Proyectos/agentes-antigravity/skills/devops-infra-kb/references/lessons-learned.md`
    * Checklists: `/home/juan/Proyectos/agentes-antigravity/skills/devops-infra-kb/references/checklists.md`
@@ -31,7 +44,13 @@ Esta skill permite entrenar de manera estructurada, acumulativa y versionada en 
 Sigue estos pasos cada vez que el usuario quiera entrenar un agente (ya sea con una instrucción directa o pidiendo extraer lecciones de la conversación actual):
 
 1. **Identificar el agente y el tipo de aprendizaje**:
-   * Si el usuario no especifica el agente, dedúcelo del tema (producto/MVP/PRD/KPIs/priorización/reglas de negocio -> `product-owner`; arquitectura/Hexagonal/DDD/microservicios/diseño técnico/Scrum técnico -> `arquitecto-software`; cloud/VPS/K8s/CI-CD/Docker/seguridad/infra -> `devops-infra`) o pregunta brevemente si aplica a varios.
+   * Si el usuario no especifica el agente, dedúcelo del tema:
+     * Producto, MVP, PRD, KPIs, priorización, reglas de negocio, Review en Testing -> `product-owner`
+     * Figma, flujos de usuario, pantallas, componentes visuales, estados UI, estilos -> `experto-ui-ux`
+     * Arquitectura, Hexagonal/DDD, microservicios, esquemas BD, contratos API, seguridad, breaking changes -> `arquitecto-software`
+     * Endpoints REST, lógica de negocio servidor, modelos, validaciones, migraciones -> `backend-developer`
+     * Vistas, formularios, componentes UI, estado cliente, consumo de APIs -> `frontend-developer`
+     * Docker, Jenkins, GitHub, VPS, Kubernetes, despliegue Testing/Prod, `docs/RELEASES.csv`, publicación de Release Notes -> `devops-infra`
    * Clasifica el aprendizaje:
      * **Lección / preferencia / restricción / estándar recurrente** -> actualizar `references/lessons-learned.md` (y consolidar si ya existe una regla similar).
      * **Nueva plantilla o checklist operativo** -> actualizar `references/templates.md` o `references/checklists.md`.
@@ -51,6 +70,8 @@ Sigue estos pasos cada vez que el usuario quiera entrenar un agente (ya sea con 
 ## Ejemplos de uso
 
 * `/entrenar-agente product-owner Toda historia de usuario de pagos debe incluir reglas explícitas de reembolso, expiración e idempotencia funcional.`
+* `/entrenar-agente experto-ui-ux En formularios largos divide siempre en pasos con indicador de progreso y guardado de borrador.`
 * `/entrenar-agente arquitecto-software Para APIs REST prioriza OpenAPI 3.1, versionado en ruta /api/v1 y paginación por cursor.`
-* `/entrenar-agente devops-infra En proyectos en VPS usa Traefik con TLS automático y respaldos diarios cifrados con restic.`
-* `/entrenar-agente analiza lo que corregimos en esta conversación y guárdalo en devops-infra.`
+* `/entrenar-agente backend-developer Usa transacciones explícitas en PostgreSQL para toda operación que actualice saldos o estados críticos.`
+* `/entrenar-agente frontend-developer Utiliza React Hook Form + Zod en formularios de proyectos Next.js/React.`
+* `/entrenar-agente devops-infra En Jenkins usa siempre agentes Docker efímeros con caché de dependencias.`

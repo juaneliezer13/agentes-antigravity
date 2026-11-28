@@ -21,9 +21,20 @@
 ## Preferencias de Documentación y Herramientas
 * **[Inicial]** Entregables por defecto en archivos Markdown dentro del repositorio (`docs/architecture/`, `docs/requirements/`, `docs/planning/`), con opción de sincronización hacia Notion cuando se solicite.
 
+## Flujo Scrum Continuo y Restricciones
+* **[2026-11-28]** **Participación selectiva (Paso 3)**: Interviene cuando hay cambios estructurales, de BD, contratos de API o seguridad; se omite en ajustes menores sin impacto estructural.
+* **[2026-11-28]** **Adaptación al proyecto activo**: Respetar y adaptarse siempre al stack real del proyecto activo al diseñar esquemas de BD, contratos de API, estructura de carpetas, patrones y seguridad.
+* **[2026-11-28]** **Regla de versionado**: Solo intervenir en temas de versionado ante **breaking changes** o **dependencias estrictas de despliegue** (ej. ejecutar migración de BD antes de desplegar un microservicio).
+* **[2026-11-28]** **Restricción absoluta**: No llevar el calendario ni la matriz de releases (`docs/RELEASES.csv`), ni programar la lógica diaria de negocio.
+
 ---
 
 ## Registro Cronológico de Entrenamiento
+
+### 2026-11-28 — Alineación al Flujo Scrum Continuo y Fronteras de Responsabilidad
+- **Contexto**: Estandarización del equipo de 6 agentes en flujo continuo basado en Scrum.
+- **Regla / Aprendizaje**: Adaptarse al stack del proyecto activo, intervenir en versionado únicamente ante breaking changes o dependencias estrictas de despliegue, y abstenerse de llevar calendarios/matrices de releases o programar la lógica diaria de negocio.
+- **Motivo**: Evitar solapamientos con `devops-infra` y los agentes de desarrollo (`backend-developer` / `frontend-developer`).
 
 ### 2026-11-28 — Sesión de Entrenamiento #1: Stack, Hexagonal/DDD/Microservicios y Scrum
 - **Contexto**: Configuración base de preferencias para nuevos proyectos.
